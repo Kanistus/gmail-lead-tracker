@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gmail Lead Tracker</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo-row">
+        <div class="logo">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+            <polyline points="22,6 12,13 2,6"/>
+          </svg>
+          <h1>Gmail Lead Tracker</h1>
+        </div>
+        <button id="settings-toggle" class="icon-btn" title="Settings">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Settings Panel -->
+    <div id="settings-panel" class="hidden">
+      <div class="settings-section">
+        <div class="field-group">
+          <label for="apps-script-url">Google Apps Script Web App URL</label>
+          <input type="text" id="apps-script-url" placeholder="https://script.google.com/macros/s/XXXX/exec">
+        </div>
+        <div class="field-group">
+          <label>Target Sheet</label>
+          <div class="sheet-info">Google Tracker</div>
+        </div>
+        <div class="field-group">
+          <label>Worksheet</label>
+          <div class="sheet-info">Sheet1</div>
+        </div>
+        <div class="settings-actions">
+          <button id="test-connection-btn" class="btn-secondary">TEST CONNECTION</button>
+          <button id="save-settings-btn" class="btn-primary">SAVE SETTINGS</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Auto-save status view -->
+    <div id="loading" class="loading">
+      <div class="spinner"></div>
+      <span>Saving lead...</span>
+    </div>
+
+    <div id="status-bar" class="status-bar hidden">
+      <span id="status-icon"></span>
+      <span id="status-message"></span>
+    </div>
+
+    <div id="duplicate-modal" class="modal hidden">
+      <div class="modal-content">
+        <p>This email is already saved.</p>
+        <div class="modal-actions">
+          <button id="dup-cancel" class="btn-secondary">Cancel</button>
+          <button id="dup-save-anyway" class="btn-primary">Save Anyway</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
